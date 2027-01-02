@@ -567,6 +567,11 @@ set_property(GLOBAL APPEND PROPERTY ALL_COMBINE_COMMANDS
     "combine ${REPO}/data/tutorials/CAT23001/datacard-2-template-analysis.txt -M HybridNew --LHCmode LHC-limits --rMax 2.0 --clsAcc 0.01 > references/LHC-limits.out"
 )
 
+# The model LHCHCGModels:D1 must have parameters for all the decays it scales
+COMBINE_ADD_TEST(common_matrix_model
+  COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/common_matrix_model.py
+)
+
 COMBINE_ADD_TEST(LHC-significance
     COMMAND combine ${REPO}/data/tutorials/CAT23001/datacard-3-parametric-analysis.txt -M HybridNew --LHCmode LHC-significance -T 5000 --mass 125
     CHECKOUT OUTPUT LHC-significance.out OUTREF ${CMAKE_CURRENT_SOURCE_DIR}/references/LHC-significance.out

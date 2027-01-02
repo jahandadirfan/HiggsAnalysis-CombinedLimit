@@ -1204,13 +1204,15 @@ class CommonMatrixModel(LHCHCGBaseModel):
 
     def doParametersOfInterest(self):
         """Create POI out of l_j and l_j_i, and mu_i"""
+        # setup() also needs the decays that are not merged into one of the first five, such as hmm
+        decays = list(dict.fromkeys(["gamgam", "WW", "ZZ", "tautau", "bb"] + [CMS_to_LHCHCG_DecSimple[D] for D in SM_HIGG_DECAYS]))
         for X in ["VBF", "WH", "ZH", "ttH"]:
             self.doVar("l_%s[1,0,10]" % X)
             self.POIs.append("l_%s" % X)
-            for Y in ["gamgam", "WW", "ZZ", "tautau", "bb"]:
+            for Y in decays:
                 self.doVar(f"l_{X}_{Y}[1,0,10]")
                 self.POIs.append(f"l_{X}_{Y}")
-        for D in ["gamgam", "WW", "ZZ", "tautau", "bb"]:
+        for D in decays:
             self.modelBuilder.doVar("mu_%s[1,0,5]" % D)
             if D in self.fixDecays:  # If there are any missing ggH measurements, create the mus here and a POI out of it.
                 print(
